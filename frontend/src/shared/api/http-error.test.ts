@@ -8,8 +8,13 @@ describe("resolveErrorMessage", () => {
   });
 
   it("resolves HTTP 401 status code to friendly Chinese error", () => {
-    const error = new HttpError(401, "Unauthorized", null);
-    expect(resolveErrorMessage(error, "默认错误")).toBe("登录会话已过期，请重新登录");
+    const errorUnauthorized = new HttpError(401, "Unauthorized", null);
+    const errorInvalidCreds = new HttpError(401, "Invalid credentials", null);
+    const errorInactive = new HttpError(401, "Inactive user", null);
+    
+    expect(resolveErrorMessage(errorUnauthorized, "默认错误")).toBe("登录会话已过期，请重新登录");
+    expect(resolveErrorMessage(errorInvalidCreds, "默认错误")).toBe("邮箱或密码错误");
+    expect(resolveErrorMessage(errorInactive, "默认错误")).toBe("该账号已被禁用，请联系管理员");
   });
 
   it("resolves HTTP 5xx status codes to friendly Chinese error", () => {
